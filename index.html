@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unimente IDE</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+      body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1e1e1e; color: #d4d4d4; }
+
+      /* ── Rainbow vibe gradient ── */
+      @property --rainbow-angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
+      @keyframes rainbowRotate {
+        0%   { --rainbow-angle: 0deg; }
+        100% { --rainbow-angle: 360deg; }
+      }
+      .rainbow-border {
+        position: relative;
+      }
+      .rainbow-border::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: conic-gradient(
+          from var(--rainbow-angle),
+          #ff6b6b, #ffa533, #ffd93d, #6bff6b, #6bd1ff, #a36bff, #ff6bda, #ff6b6b
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: rainbowRotate 6s linear infinite;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Subtle glow version for backgrounds */
+      @keyframes rainbowGlow {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .rainbow-glow-bg {
+        background: linear-gradient(
+          270deg,
+          rgba(255,107,107,0.06),
+          rgba(255,165,51,0.06),
+          rgba(255,217,61,0.06),
+          rgba(107,255,107,0.06),
+          rgba(107,209,255,0.06),
+          rgba(163,107,255,0.06),
+          rgba(255,107,218,0.06),
+          rgba(255,107,107,0.06)
+        );
+        background-size: 400% 400%;
+        animation: rainbowGlow 12s ease infinite;
+      }
+
+      /* ── U Logo animation ── */
+      @keyframes logoFragment {
+        0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+        30%  { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 0.7; }
+        70%  { transform: translate(var(--fx), var(--fy)) rotate(var(--fr)); opacity: 0.7; }
+        100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      }
+      .logo-fragment {
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+      }
+      .logo-fragment.fragmenting {
+        animation: logoFragment 2s ease-in-out infinite;
+      }
+
+      /* ── Plan step colors ── */
+      @keyframes stepPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+      .plan-step-active {
+        animation: stepPulse 1.5s ease-in-out infinite;
+      }
+
+      /* Scrollbar styling */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
